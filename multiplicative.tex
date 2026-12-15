@@ -1,0 +1,1214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Multiplicative approximation with moving targets and arbitrary error functions},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={Gallagher's theorem, multiplicative approximation, Duffin--Schaeffer theorem, moving targets, GCD sums}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\q}{\mathbf q}
+\newcommand{\s}{\mathbf s}
+\newcommand{\vvec}{\mathbf v}
+\newcommand{\p}{\mathbf p}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tl}{\widetilde}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\om}{\omega}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{\vspace{-34pt}Multiplicative approximation with moving targets\\and arbitrary error functions\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{15 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bfseries\boldmath
+We prove a multiplicative form of Gallagher's theorem in which the
+centres can move arbitrarily and the error function need not be
+monotone. The result holds for systems of forms, with unrestricted
+numerators or with a coprimality condition in every coordinate.
+For three or more forms the number of successful coefficient vectors
+is almost surely asymptotic to its expectation. For two forms we
+obtain convergence in mean and identify the almost sure lower limit.
+We also give a quantitative counting theorem for decreasing sets
+whose widths in just two directions are controlled. Two technical
+ingredients are an overlap estimate for factorial moments of reduced
+grids and an estimate for the exceptional intersections of very thin
+sets. The latter uses a relation around four-cycles.
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords}\quad Multiplicative Diophantine approximation,
+Gallagher's theorem, moving targets, reduced fractions, GCD sums.\par}
+
+\section{The multiplicative law}
+
+Let $m\ge2$ and $n\ge1$. Fix a sequence of distinct nonzero vectors
+$\q$ in $\Z^n$, in any order. Each has an arbitrary target
+$\theta_\q\in\R^m$ and an arbitrary error allowance $\psi_\q\ge0$.
+Let $X$ have $m$ independent uniform rows $X_i\in\T^n$, where
+$\T=\R/\Z$. Put $g(\q)=\gcd(q_1,\ldots,q_n)$.
+In each row either use all integers as numerators or require
+coprimality to $g(\q)$. More generally fix any set of primes $\PP$
+and write
+\[
+ \kappa(d)=\prod_{\substack{\ell\in\PP\\\ell\mid d}}(1-1/\ell),
+ \qquad \kappa_\q=\kappa(g(\q)),\qquad
+ \mathcal A_\q=\{p\in\Z:\ell\nmid p\text{ for all }\ell\in\PP,\ \ell\mid g(\q)\}.
+\]
+Thus $\PP$ is common to all rows and vectors. Define
+\[
+ d_{\q i}=\min_{p\in\mathcal A_\q}|X_i\q-p-\theta_{\q i}|,
+ \qquad E_\q=\left\{\prod_{i=1}^m d_{\q i}\le\psi_\q\right\},
+ \qquad \pi_\q=\Prob(E_\q).
+\]
+Here and below matrix products use column vectors. The choice of lift
+of a row does not affect the minimum. We count each successful vector
+once, even when it admits several numerator tuples.
+
+Put $\lambda_\q=(2\kappa_\q)^m\psi_\q$ and $w_\q=I_m(\lambda_\q)$, where
+\[
+ I_j(\lambda)=
+ \begin{cases}
+ 0&\lambda=0,\\
+ \lambda\displaystyle\sum_{a=0}^{j-1}\dfrac{(\log(1/\lambda))^a}{a!}
+     &0<\lambda<1,\\
+ 1&\lambda\ge1 .
+ \end{cases}
+\]
+This is the volume in $[0,1]^j$ where the coordinate product is at
+most $\lambda$, by integration or by taking logarithms. Write
+$S_N=\sum\ind_{E_\q}$, $P_N=\sum\pi_\q$ and $M_N=\sum w_\q$,
+with sums over the first $N$ vectors.
+
+\begin{theorem}\label{main}
+Uniformly in the data, $w_\q\gg_m\pi_\q\gg_m w_\q$ and
+$\pi_\q/w_\q\to1$ as $\lambda_\q\to0$ through positive values.
+The probability of infinitely many successes is one or zero according
+as $\sum w_\q$ diverges or converges. In the divergent case
+\[
+  S_N/P_N\longrightarrow 1\quad\text{in }L^1,
+  \qquad \liminf_{N\to\infty} S_N/P_N=1\quad\text{almost surely}.
+\]
+If $m\ge3$, then $S_N/P_N\to1$ almost surely. In all these conclusions
+one may replace $P_N$ by $M_N$ if $\lambda_\q\to0$ or if there are no
+restrictions on the numerators.
+\end{theorem}
+
+For example, for any sequence of shifts $\theta_q\in\R^2$, almost
+every $(\alpha,\beta)$ satisfies
+\[
+ \|q\alpha-\theta_{q1}\|\cdot\|q\beta-\theta_{q2}\|\le\psi(q)
+ \quad\text{for infinitely many }q
+\]
+if and only if $\sum_q I_2(4\psi(q))=\infty$. Here $\|\cdot\|$ denotes
+distance to the nearest integer. For distances to the nearest integer
+coprime to $q$, replace $4\psi(q)$ by $4(\varphi(q)/q)^2\psi(q)$.
+The shifts, errors and ordering are prescribed before the null set is
+discarded.
+
+\paragraph{Background.}
+Gallagher \cite{G} proved the homogeneous multiplicative law for
+nonincreasing functions. Beresnevich, Haynes and Velani \cite{BHV}
+asked for the arbitrary-function version. Hauke--Treuer and Ramírez
+\cite{HTR} proved it. Frühwirth and Hauke \cite{FH} proved the
+homogeneous reduced law and asked in Section~1.5 about the
+inhomogeneous and counting problems. For $0<\psi(q)\le1/2$ our
+reduced series has terms comparable, with constants depending on $m$,
+to
+\[
+ \psi(q)(\varphi(q)/q)^m
+ \left(1+\log\frac{q}{\varphi(q)\psi(q)}\right)^{m-1}.
+\]
+Theorem~\ref{main} answers the full-measure questions for both
+types of numerator, including variable shifts. For counting we
+distinguish denominators from individual solutions. The set of
+integer tuples satisfying a bare product bound need not lie in
+a bounded box. The classical counting results of Wang and Yu
+\cite{WY} and the inhomogeneous and fibred work of Chow and Technau
+\cite{CT,CTcount} give further context. Our argument uses all the
+rows metrically.
+
+\paragraph{The thin parts.}
+In normalized coordinates $y_i=2\kappa_\q d_{\q i}$, the central
+part of the hyperbola has several small coordinates. Near an axis
+only one need be small. We will count the central part by an estimate
+for general shapes. For three or more forms the remaining part has
+summable relative cost along a geometric sequence of total masses.
+For two forms our estimate need not be summable. We do not obtain
+the general almost sure upper bound in this case.
+
+Call a Borel set $A\subseteq[0,1]^j$ decreasing if $x\in A$ and
+$0\le y_i\le x_i$ for all $i$ imply $y\in A$. For a choice of $j$
+rows let $F_\q(A)$ count tuples of admissible numerators in those rows
+with
+\[
+          \big(2\kappa_\q|X_i\q-p_i-\theta_{\q i}|\big)_i\in A.
+\]
+Each admissible residue class modulo $g(\q)$ contributes
+$dx/(g(\q)\kappa_\q)$ to the mean measure in one row. It follows that $\E F_\q(A)=\vol A$.
+Null boundaries of decreasing sets can therefore be ignored.
+
+\begin{theorem}\label{shapes}
+Let $j\ge2$, and let $A_\q$ be decreasing with volumes $u_\q$.
+Suppose that, for each $\q$ of positive volume, two of its coordinates
+are bounded throughout $A_\q$ by
+\[
+    C\exp\{-c\sqrt{1+\log(1/u_\q)}\},\qquad c,C>0 .
+\]
+The two coordinates may vary with $\q$. If $U_N=\sum u_\q\to\infty$
+then almost surely, for every $\eps>0$,
+\[
+ \sum F_\q(A_\q)=U_N+O_\eps(U_N^{1/2+\eps}).
+\]
+\end{theorem}
+
+The other $j-2$ coordinates may extend to one. The example of thin
+rectangles in \cite[Theorem~2]{HTR} shows that some control is needed
+for arbitrary shapes. We use the exceptional-displacement method
+of \cite{GS}, in a form that only needs two narrow directions.
+We first prove a separate estimate for multiple numerators. It will
+allow us to count successes even when $\lambda_\q$ tends to zero
+arbitrarily slowly or stays large.
+
+\section{One grid and its factorial moments}
+
+In one row, suppress the row index and put
+\[
+ N_\q(x)=\#\{p\in\mathcal A_\q:2\kappa_\q|X_i\q-p-\theta_\q|\le x\},
+ \qquad D_{\q,r}(x)=\binom{N_\q(x)}r .
+\]
+These are cumulative counts of finite measures on bounded intervals.
+For $D_{\q,r}$ the point recorded is the largest of the $r$ distances.
+In particular $\E N_\q(x)=x$. We write $(N)_r=r!\binom Nr$.
+
+The single-grid limit below is a form of the Poisson correlation
+law for reduced residues, compare \cite[Theorem~12]{GK} applied
+to the product of the sieved primes. We give a proof for the precise
+moment estimates used here.
+
+\begin{lemma}\label{single}
+For $x\ge0$, $\E D_{\q,2}(x)\le x^2/2$ and the mean measure of
+$D_{\q,2}$ has density at most $x$ at $x$. For each fixed $r\ge1$
+and fixed $x$, the factorial moments are uniformly bounded and
+\[
+             \E (N_\q(x))_r\longrightarrow x^r
+                 \qquad(\kappa_\q\to0).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\kappa=\kappa_\q$. Put $B=x/\kappa$, the physical length of the
+window. Its left endpoint is uniform modulo $g(\q)$, so, before the
+prime conditions, the candidates are a block of $\lfloor B\rfloor$
+or $\lceil B\rceil$ consecutive integers, with uniform starting residue
+conditional on the size. For two candidates at positive difference $u$,
+the fraction of starting residues permitting both is
+\[
+ \kappa\prod_{\substack{\ell\in\PP\\\ell\mid g(\q)}}
+ \left(1-\frac1{\ell-1}+\frac{\ind_{\ell\mid u}}{\ell-1}\right)
+ =\kappa\Prob(R\mid u),
+\]
+where the random squarefree $R$ includes the indicated primes
+independently with probabilities $1/(\ell-1)$. Thus
+\[
+ \E D_{\q,2}(x)=\kappa\E\sum_{j\ge1}(x/\kappa-jR)_+,
+ \qquad \E R^{-1}=\kappa.
+\]
+At points of differentiability the derivative is bounded by
+$\E(x/(\kappa R))=x$, proving both assertions about pairs.
+
+For the factorial limit assume $x>0$. Let $B'\in\{\lfloor B\rfloor,
+\lceil B\rceil\}$ and take $r$ independent uniform positions
+$u_1,\ldots,u_r$ in $\{1,\ldots,B'\}$. The conditional factorial
+moment divided by $(B'\kappa)^r$ is
+\[
+ \E_{\mathbf u}\,\ind_{\rm distinct}
+       \prod_{\substack{\ell\in\PP\\\ell\mid g(\q)}}
+       \frac{1-\nu_\ell/\ell}{(1-1/\ell)^r},
+ \qquad \nu_\ell=\#\{u_i\bmod\ell\}.
+\]
+It suffices to show convergence to one as $B'\to\infty$ uniformly
+in the finite prime set. For primes up to a fixed $Z$ this follows
+by the Chinese remainder theorem. Each local factor has mean one for
+uniform independent residues, by averaging also over the starting
+residue. The probability of repeated positions tends to zero.
+
+Here are details on uniform integrability. For $\ell>2r$ the local
+factor lies between $1-C_r/\ell^2$ and
+$\prod_{i<i':\,\ell\mid u_i-u_{i'}}(1+C_r/\ell)$.
+For a nonzero difference $u_i-u_{i'}$ and any fixed $C'>0$,
+\[
+ \E\left[\ind_{u_i\ne u_{i'}}
+ \left(\prod_{\substack{\ell>Z\\\ell\mid u_i-u_{i'}}}
+       (1+C'/\ell)-1\right)\right]
+ \le \prod_{\ell>Z}(1+C'/\ell^2)-1 .
+\]
+Indeed, for each divisor $d$, the probability of a nonzero multiple
+of $d$ as difference is at most $1/d$. Increasing $C'$ controls
+any fixed power. Hölder's inequality over the pairs now bounds
+the second moment of the product up to $Z$ uniformly in $Z$ on
+distinct positions. The product above $Z$ differs from one by
+$o_{Z\to\infty}(1)$ in the same $L^2$ norm, by the lower bound and
+the upper product estimate. Cauchy--Schwarz gives the assertion.
+For $\kappa$ bounded away from zero the number of candidates is
+bounded, so the uniform moment bound follows as well.
+\end{proof}
+
+\section{Correlations of multiple hits}
+
+We record an estimate that is uniform even when an admissible
+numerator has very small density. For nonproportional vectors
+the two processes in a row are independent, by the pushforward
+of Haar measure under the two primitive forms. For proportional
+vectors orient the pair as
+\[
+ \q=b\vvec,\quad \s=a\vvec,\quad b\ge|a|>0,\quad (a,b)=1,
+ \quad H\le b<2H,\quad d=g(\vvec),
+\]
+where $H$ is a power of two. We use $H=1$ also for the diagonal.
+
+\begin{lemma}\label{multiple}
+Let $r,t$ be fixed positive integers and $B_0\ge1$ fixed.
+For $0\le x,y\le B_0$ and every $\eps>0$,
+\[
+ \left|\Cov\left(D_{\q,r}(x),D_{\s,t}(y)\right)\right|
+ \ll_{\eps,r,t,B_0} H^{-1+\eps}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $h=r+t$, $X_0=1/\kappa(d)$ and $T=2B_0 X_0\tau(|a|b)$,
+where $\tau$ is the divisor function. Each numerator configuration
+on the left consists of a starting integer $p$ and offsets
+$0=u_1<\cdots<u_r<x/\kappa_\q$, and similarly on the right with
+$p'$ and $0=v_1<\cdots<v_t<y/\kappa_\s$. Endpoint equalities
+have zero measure. All offsets are at most $T$.
+
+In the uniform variable $X_i(\vvec/d)\bmod1$, each configuration
+corresponds to an interval of length
+$(x/\kappa_\q-u_r)/(bd)$ or $(y/\kappa_\s-v_t)/(|a|d)$.
+For fixed offsets set $z=ap-bp'$. The solutions for $p,p'$ are
+translates by $(b l,a l)$, $l\in\Z$. The part of the joint mean
+from these offsets is
+\[
+                 \sum_{z\in\Z} d L(z) A(z),
+\]
+where $L$ is the length of overlap of the two real intervals and
+$A(z)$ is the admissible fraction of $l\bmod d$. This follows by
+unfolding the translations by $d$ in $l$. A restriction at a prime
+of $ab$ outside $d$ is constant in $l$. The function $dL$ has
+interval superlevel sets and
+\begin{equation}\label{convol}
+ 0\le dL\le T/H,\qquad
+ \int_\R dL(z)\,dz=(x/\kappa_\q-u_r)(y/\kappa_\s-v_t).
+\end{equation}
+The integral follows by convolution, since the displacement of the
+centres has slope of absolute value $1/(b|a|d)$ in $z$.
+On the support of $L$, all the integers
+\[
+        z+a u_i-b v_j \qquad(1\le i\le r,\ 1\le j\le t)
+\]
+lie in a common interval $\mathcal I$ of length at most $8HT$
+about $b\theta_\s-a\theta_\q$, independently of the offsets.
+
+\paragraph{Small primes.}
+Put $Y=100(h+1)H^2 T$. Let $B(z)$ denote the factor of $A(z)$
+from primes up to $Y$. Only primes in $\PP$ dividing $abd$ are
+used in this proof. For $\ell\mid b$, the left condition excludes
+at most $r$ classes of $z\bmod\ell$, and any right condition
+has a fixed density in $l$. The case $\ell\mid a$ is symmetric.
+For $\ell\mid d$, $\ell\nmid ab$, let $r_\ell,t_\ell$ be the
+numbers of different offsets modulo $\ell$ on the two sides. The
+local factor is
+\[
+ 1-\frac{r_\ell+t_\ell}{\ell}
+    +\frac1\ell\sum_{i,j}^{*}\ind_{\ell\mid z+a u_i-b v_j},
+\]
+where the sum uses one representative of each offset class on
+either side. Its mean is the product of the two separate densities.
+This also holds for primes dividing $ab$. Consequently the mean
+$\bar B$ is the product of the individual small-prime densities.
+
+Expansion in progression indicators gives interval discrepancy
+$O_{\eps,h}(H^\eps(\log Y)^{C_h})$ for $B$ around $\bar B$.
+Indeed each progression costs at most one, the primes of $ab$
+cost at most $(1+h)^{\omega(|a|b)}\ll_{\eps,h}H^\eps$ in total,
+and the absolute coefficient sum at each other prime is at most
+$1+C_h/\ell$. Here and below we use Mertens' product estimate
+and the elementary divisor bound.
+
+\paragraph{The constant part at large primes.}
+For the primes $\ell>Y$ dividing $d$ in $\PP$, set
+\[
+ K=\prod(1-1/\ell),\qquad C_0=\prod(1-h/\ell).
+\]
+The offsets are distinct on each side at these primes. First use
+only $C_0 B(z)$ in place of $A(z)$. Replacing $B$ by its mean
+and the sum by the integral in \eqref{convol} costs, over all offsets,
+\[
+ \ll_{\eps,h} H^{-1+\eps} T^{h-1} K^h(\log Y)^{C_h}
+ \ll_{\eps,h,B_0} H^{-1+O_h(\eps)}.
+\]
+Indeed the $O_h(T^{h-2})$ offset choices cost one factor of $T$
+per free offset. Mertens' estimate gives $K\ll(\log Y)/X_0$, and
+$(\log Y)^C/X_0\ll_{\eps,C,h,B_0} H^\eps$ for fixed $C$. Let
+\[
+  C_{\rm sep}=\prod_{\substack{\ell\in\PP,\ \ell\mid d\\\ell>Y}}
+                    (1-r/\ell)(1-t/\ell).
+\]
+Then $C_0/C_{\rm sep}=1+O_h(1/Y)$ by summing $1/\ell^2$.
+With $C_{\rm sep}$ in place of $C_0$, the integral times $\bar B$
+sums to the product of the two means, by the individual interval lengths.
+The error is $O_{h,B_0}(1/Y)$ by Lemma~\ref{single}.
+
+\paragraph{Coincidences at large primes.}
+For $w\in\mathcal I\cap\Z$ let $S_w$ be the sum of $1/(\ell-h)$
+over large primes in the preceding product dividing $w$. Write
+$S$ for the sum over all primes in that product. Each prime
+divides at most one $w$, even when the interval is very far from
+the origin. Thus $\sum_w S_w\le S$ and $e^S\ll_h K^{-1}$.
+For fixed offsets and $z$, let $m_w$ count the pairs $(i,j)$
+with $z+a u_i-b v_j=w$. The excess over $C_0 B(z)$ is at most
+\[
+ C_0 B(z)\left(\exp\Big(\sum_w m_w S_w\Big)-1\right)
+ \le C_0 B(z)\sum_{w:m_w>0}\frac{S_w}{S}(e^{m_w S}-1),
+\]
+by convexity. For $S=0$ there is no excess.
+
+Fix $w$ and the set of its $l=m_w>0$ matches. They form a
+matching since the offsets on each side are distinct. We claim
+\begin{equation}\label{match}
+ \sum_{\text{offsets and }z\text{ with these matches}} B(z)
+ \ll_{\eps,h} H^\eps T^{h-l-1} K_0^{h-l},\qquad
+ K_0=\prod_{\substack{\ell\in\PP,\ \ell\mid d,\ \ell\le Y\\\ell\nmid ab}}
+        (1-1/\ell).
+\end{equation}
+Choose one match as origin in both lists, translating the two
+starting numerators accordingly. The new displacement is $w$.
+Each further match has signed offsets $b j,a j$ for a common
+integer $j$. Together with the unmatched offsets this gives $h-l-1$
+free integers of size at most $T$. The original offsets and $z$ are
+recovered by subtracting each minimum and using the first match.
+We may sum over the full box of free integers.
+
+Drop all conditions at primes dividing $ab$ and all matched
+right-hand conditions. At each prime of $K_0$ the remaining $h-l$
+exclusions of $l'$ in the translate $(b l',a l')$ give an upper bound
+for $B(z)$ of the form
+\[
+ C_h K_0^{h-l}
+ \prod_{\Delta}\ \prod_{\substack{\ell\text{ in }K_0\\\ell\mid\Delta}}
+                (1+C_h/\ell).
+\]
+Here $\Delta$ ranges over differences testing a collision of two
+remaining exclusions. Within one side these are offset differences,
+and across the two sides they are $w+a u'_i-b v'_j$ for the
+translated offsets. Indeed, if no collision occurs the local density
+is at most $(1-1/\ell)^{h-l}$, and otherwise the displayed factors
+suffice. Each difference involves some free variable with coefficient
+a unit at every prime of $K_0$. In particular no matched right offset
+is left to produce a constant difference.
+
+Hölder's inequality reduces averaging this product to any fixed
+power of one such factor. Expanding it over squarefree moduli $D$
+built from the primes of $K_0$, each congruence costs a proportion
+at most $1/D+O(1/T)$ by summing first in that free variable. The
+average is therefore
+\[
+ \ll_h \prod_{\ell\le Y}(1+C'_h/\ell^2)
+      +T^{-1}\prod_{\ell\le Y}(1+C'_h/\ell)
+ \ll_{\eps,h,B_0} H^\eps.
+\]
+This proves \eqref{match}, with the empty product interpreted as one.
+
+Finally multiply \eqref{match} by $T/H$ from \eqref{convol} and by
+$C_0 e^{lS}\ll_h K^{h-l}$. Since
+$T K K_0\le 2 B_0\tau(|a|b)^2$, the result is
+$O_{\eps,h,B_0}(H^{-1+O_h(\eps)})$. There are boundedly many
+matchings and the weights $S_w/S$ sum to at most one. Taking a
+smaller initial $\eps$ proves the lemma.
+\end{proof}
+
+\paragraph{Sharpness with sparse numerators.}
+Take $b=H$ a large power of two, $a=-1$, $x=y=1$, zero shifts,
+and sieve by all odd primes. Given $V\ge H^4$, multiply successive
+primes above $V^3$ into $d$ until $X_0=1/\kappa(d)$ first reaches $V$.
+Then $V\le X_0\le 2V$. In one variable write $dU=L+\tau$ for uniform
+$U\in[0,1)$, $L$ an integer and $0\le\tau<1$. Given $\tau$, $L$ is
+uniform modulo $d$. The candidates are $HL+u$ and $-L+v$, where
+\[
+ |u-H\tau|\le X_0/2,\qquad |v+\tau|\le X_0/2.
+\]
+At every prime of $d$ the two exclusions coincide precisely when
+$u=-Hv$, since $|u+Hv|<V^3$. There are $X_0/H+O(1)$ matched
+choices and $X_0+O(1)$ choices on each side.
+
+For fixed $r,t$, choose $l$ shared entries and then the remaining
+entries independently. The number of pairs of unordered selections
+with exactly $l$ matches is
+\[
+ \frac{X_0^{r+t-l}H^{-l}}{l!(r-l)!(t-l)!}+O_{r,t}(X_0^{r+t-l-1}).
+\]
+Indeed each additional match removes a free choice. Each selection
+survives with probability
+$\prod_{p\mid d}(1-(r+t-l)/p)=X_0^{-(r+t-l)}(1+O_{r,t}(V^{-3}))$.
+The marginal means are $1/r!+O_r(1/V)$ and $1/t!+O_t(1/V)$ by
+the same argument. Hence the covariance equals
+\[
+ \sum_{l=1}^{\min(r,t)}\frac{H^{-l}}{l!(r-l)!(t-l)!}
+       + O_{r,t}(1/V).
+\]
+Thus one cannot improve the power in Lemma~\ref{multiple} even
+for two higher factorial moments and arbitrarily small densities.
+
+\section{Comparison measures and a matrix bound}
+
+For the shape estimate we need more precision in the dependence on
+the lengths of two windows. Write $a_0=|a|$ and let $\mu$ be the
+expected joint counting measure of the normalized distances in one
+row at $\q$ and $\s$. Thus $\mu([0,x]\times[0,y])=\E N_\q(x)N_\s(y)$.
+Let $R_{b,a}$ be the image of Lebesgue measure on $[0,\infty)$ by
+$t\mapsto(bt,a_0t)$. Write $\mu\preceq\nu$ when the inequality of
+measures holds on all rectangles anchored at zero, and let $dx\,dy$
+denote area.
+
+\begin{lemma}\label{ray}
+With $\omega$ denoting the number of distinct prime factors,
+\begin{equation}\label{exact}
+ \mu\preceq dx\,dy+4^{\omega(ba_0)} R_{b,a}.
+\end{equation}
+In particular the coefficient of the ray is $O_\delta(H^\delta)$
+for every $\delta>0$.
+\end{lemma}
+
+\begin{proof}
+For single numerators the formula of \cite[Lemma~4]{GS} is
+\[
+ A(z)=\kappa(d)\,\ind_{\{\ell\nmid z:\ \ell\in\PP,\ \ell\mid ab\}}
+                   \Prob(R\mid z),
+\]
+in the notation of \eqref{convol}. The random divisor $R$ uses
+the primes of $\PP$ dividing $d$ but not $ab$, with inclusion
+probabilities $1/(\ell-1)$. This follows also from the local factors
+in the proof of Lemma~\ref{multiple}. The mean is
+$\kappa(d)\kappa(|a|b)\E R^{-1}=\kappa_\q\kappa_\s$.
+Complete inclusion--exclusion, first fixing $R$, gives interval
+discrepancy at most $\kappa(d)2^{\omega(ba_0)}$. Integrate over the
+interval superlevel sets of $dL$, which is bounded by
+$\min(x/(b\kappa_\q),y/(a_0\kappa_\s))$. Since
+$\kappa(d)/\min(\kappa_\q,\kappa_\s)\le2^{\omega(ba_0)}$ and
+$R_{b,a}([0,x]\times[0,y])=\min(x/b,y/a_0)$,
+this gives \eqref{exact}.
+\end{proof}
+
+Consider decreasing sets $A_\q,A_\s\subseteq[0,1]^j$. In computing
+the joint mean of $F_\q,F_\s$, the $j$ independent copies of $\mu$
+can be replaced one at a time by the upper measure in
+Lemma~\ref{ray}. Indeed, with all other coordinate pairs fixed,
+the section of $A_\q\times A_\s$ is empty or an anchored rectangle.
+Open endpoints follow by limits. A term with $r\ge1$ ray factors,
+before its coefficient, is at most
+\begin{equation}\label{rays}
+ \min(u_\q/b^r,u_\s/a_0^r)
+ \le\sqrt{u_\q u_\s}(ba_0)^{-r/2},\qquad u_\q=\vol A_\q.
+\end{equation}
+This follows by integrating out one set of free coordinates
+trivially. If $r=1$, let $f_\q$ denote the volume of the section
+in the $j-1$ remaining coordinates. The integral is
+$\int_0^\infty f_\q(bt) f_\s(a_0t)\,dt$. Cauchy--Schwarz gives
+the bound on the right of \eqref{rays} times
+\begin{equation}\label{gain}
+         \sqrt{\|f_\q\|_\infty\|f_\s\|_\infty}.
+\end{equation}
+In particular two narrow coordinates at one endpoint guarantee a
+gain regardless of the choice of ray.
+
+\begin{lemma}\label{gcd}
+On any $t\ge1$ distinct coefficient vectors put
+\[
+ K(\q,\s)=4^{\omega(ba_0)}(ba_0)^{-1/2}
+\]
+for proportional pairs and zero otherwise. For large $t$ one has
+\[
+ \log\|K\|_{2\to2}\ll
+ \sqrt{\frac{\log t\ \log\log\log t}{\log\log t}}
+      =o(\sqrt{\log t}).
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to treat the positive multipliers on one primitive line.
+Indeed each absolute multiplier occurs at most twice and distinct
+lines give separate blocks. We reduce to the spectral GCD bound
+of Bondarenko and Seip \cite[(19)]{BS}. For distinct positive
+integers $u$ it gives the displayed estimate for the matrix
+$\gcd(u,v)/\sqrt{uv}$.
+
+Let $p_j$ be the $j$-th prime. For $1\le i\le32$ form a projection
+of each multiplier by retaining just the primes $p_{32(l-1)+i}$
+and replacing them by $p_l$ with the same exponents. The tuple
+of these projections determines the multiplier. By the prime
+number theorem $p_{32(l-1)+i}\ge16p_l$ for all large $l$.
+If the two exponents differ by $h\ge1$, the corresponding factor
+$4p_{32(l-1)+i}^{-h/2}$ is therefore at most $p_l^{-h/2}$.
+For the finitely many exceptions it is at most four times that
+bound, since $p_{32(l-1)+i}\ge p_l$. Equal exponents cost one.
+Thus $K$ on the positive multipliers is dominated entrywise,
+up to an absolute constant, by a principal submatrix of the tensor
+product of the ordinary GCD matrices on the 32 sets of distinct
+projections. Each set has at most $t$ entries. Apply the spectral
+estimate to each factor and use nonnegativity in the comparison.
+\end{proof}
+
+\section{A uniform estimate for decreasing sets}
+
+We give the finite-family estimate in a form allowing a new family
+at every scale. Let $W=2^k$ tend to infinity, and take a prescribed ordered
+finite family of sets at distinct vectors as above. Write
+\[
+        u_\q\le w_\q\le1,\qquad
+        \sum w_\q\le W,\qquad L_\q=1+\log(1/w_\q).
+\]
+Here $w_\q>0$ can be any upper bound. Constants may depend on the
+fixed dimensions and width parameters. 
+\begin{proposition}\label{array}
+Suppose every member satisfies at least one of the conditions
+\begin{enumerate}
+\item $L_\q\le C k^2$,
+\item two coordinates of $A_\q$ are bounded by
+      $\eta_\q=C\exp(-c \sqrt{L_\q})$,
+\end{enumerate}
+where $c,C>0$ are fixed. Then, for almost every $X$, the maximum
+over prefixes of $|\sum(F_\q(A_\q)-u_\q)|$ is
+$O_\eps(W^{1/2+\eps})$ for each $\eps>0$.
+\end{proposition}
+
+\begin{proof}
+Split the family into the first category (the only one for $j=1$)
+and finitely many groups
+with a common choice of two narrow coordinates. The estimates on
+prefixes add. Write $F_\q=F_\q(A_\q)$. The diagonal second moments
+are $O_j(w_\q)$ by \eqref{exact} and \eqref{rays}. We will bound
+the sum of positive parts of the off-diagonal differences
+$\E F_\q F_\s-u_\q u_\s$, with a deletion specified below.
+
+\paragraph{Pairs treated by the comparison measures.}
+Call a proportional pair small if in a narrow group with
+$\max(\eta_\q,\eta_\s)\le H^{-40}$. Consider the other proportional pairs.
+In the product of measures in \eqref{exact}, the pure area term
+is precisely the product of the means.
+
+For terms with at least two rays, \eqref{rays} and the divisor
+bound give a cost at most
+$C_\delta H^{-1/2+\delta}K(\q,\s)\sqrt{w_\q w_\s}$.
+At a fixed height the number of vertices involved is at most
+\[
+ t_H\ll W H^2\exp(C_1(k^2+(\log(2H))^2)).
+\]
+Indeed at least one endpoint has $L_\q$ no larger than a constant
+times the exponent in parentheses, and the possible ratios give
+the factor $O(H^2)$. Lemma~\ref{gcd} bounds the matrix norm by
+$O_\delta(W^\delta H^\delta)$ for every $\delta>0$.
+Apply it to the vector $\sqrt{w_\q}$ and sum in $H$. This costs
+$O_\eps(W^{1+\eps})$ for any $\eps>0$.
+
+For a single ray the coefficient in \eqref{exact} is already
+included in $K$. Group pairs by
+$T\le\max(L_\q,L_\s)<2T$, with $T$ dyadic. There are at most
+$W e^{2T}$ vertices. Use Lemma~\ref{gcd} once for all these pairs at
+the given $T$. By \eqref{gain} the cost is at most
+\[
+  W\exp(o(\sqrt{T+k}))
+ \begin{cases}
+  1&\text{in the first category},\\
+  O(\exp(-c\sqrt T/2))&\text{in a narrow group}.
+ \end{cases}
+\]
+In the first category $T\le C k^2$. Both dyadic sums are
+$O_\eps(W^{1+\eps})$.
+
+\paragraph{Small pairs.}
+For clarity we describe precisely the use of the two-coordinate
+argument of \cite[Section~4]{GS}. For fixed $H,\vvec$ form a
+bipartite graph on $b,a$ from the small pairs. In each designated
+coordinate use the displacement interval from the enclosing widths
+$\eta_\q,\eta_\s$, that is, physical half-widths
+$\eta_\q/(2\kappa_\q),\eta_\s/(2\kappa_\s)$. The exceptional
+displacement lemma of \cite{GS} marks at most one integer $z_{ba}$
+per edge in that coordinate. The marks satisfy
+\begin{equation}\label{cycle}
+  a'(b'z_{ba}-b z_{b'a})-a(b'z_{ba'}-b z_{b'a'})=0
+\end{equation}
+on every four-cycle of marked edges. Moreover, for
+$x\le\eta_\q,y\le\eta_\s$, the unmarked part of $\mu$ is bounded
+on $[0,x]\times[0,y]$ by
+\[
+       O_\delta(H^{-1+\delta})\min(x/b,y/a_0).
+\]
+This holds with the \emph{same} marks on every smaller rectangle.
+Indeed the proof in \cite{GS} bounds the sum of the unmarked
+$A(z)$ throughout the enclosing displacement interval by
+$O(H^{-1}\kappa(d))$. Multiplication by the maximum of $dL$ for
+the smaller rectangle gives the displayed assertion. This use of
+the enclosing interval matters when $\kappa(d)$ is tiny and many
+integer displacements are possible.
+
+On the designated rectangles, $\mu$ itself is dominated by
+$O_\delta(H^\delta)R_{b,a}$ by \eqref{exact} and the width
+bounds. On every other coordinate the total mass in $[0,1]^2$
+is $O(1)$. Thus the joint mean is at most
+\begin{equation}\label{tiny}
+  C_\delta H^\delta e_{\q\s},
+  \qquad e_{\q\s}=\min(w_\q/b^2,w_\s/a_0^2),
+\end{equation}
+with an extra factor $H^{-1}$ for pairs of tuples using an unmarked
+integer in either designated coordinate. To see the volume factor,
+apply the two ray comparisons, dropping the restrictions of one set
+on its other coordinates. The marginal of the remaining joint
+measure on the retained side is bounded on $[0,x]\times[0,1]$
+by $O_\delta(H^\delta)x$ by \eqref{exact}, and likewise on the
+opposite side. Apply the anchored comparison successively on these
+remaining coordinates, starting with a smaller $\delta$.
+For any $H$, $\sum e_{\q\s}\ll W$ by charging the first endpoint.
+Finite exceptional heights in the displacement lemma can be handled
+directly by \eqref{exact}. Up to $H=W^{15}$ this gives
+$O_\eps(W^{1+\eps})$ and the unmarked terms are summable at all
+larger heights.
+
+For $H>W^{15}$ keep edges marked in both coordinates, labelling
+each at its row $b$ by the pair $a^{-1}\mathbf z_{ba}\bmod b$.
+Delete from $F_{b\vvec}$ all tuples whose designated numerators
+belong to any such class occurring at least $H^{1/4}$ times in
+that row. Take the union of deletions over the graphs and write
+$\tl F_\q$ for the resulting counts. A class costs at most
+$u_\q/(b\kappa(b))^2$ by equal mass of the admissible classes and
+uniform lifting. There are $O(H^{3/4})$ classes per row and
+$O(H)$ rows per vector. The total expected loss is
+$O(W\sum_{H>W^{15}}H^{-1/4+\delta})=O(W^{-2})$ for small $\delta$.
+
+Here is the remaining graph estimate. If $D$ denotes the adjacency
+matrix after dropping the deleted edges, then \eqref{cycle} gives
+\[
+ (DD^{\mathsf T})_{bb'}\ll
+      \min(H,\gcd(b,b')^2H^{1/4}).
+\]
+Indeed the labels in row $b$ at common neighbours agree modulo
+$b/\gcd(b,b')$, by reducing the identity modulo $b$ and cancelling
+$aa'$. There are at most $O(H^{3/4}\tau(b))$ other rows with
+$\gcd(b,b')>H^{1/4}$. The row sum bound gives
+$\|D\|\ll_\delta H^{7/8+\delta}$. Edges with $a_0\le H^{15/16}$
+cost $O(H^{-1/16}W)$ in the sum of $e_{\q\s}$ by direct counting.
+For all other edges use
+$e_{\q\s}\le H^{-31/16}\sqrt{w_\q w_\s}$ and apply the norm bound
+over each graph. Summing by Cauchy--Schwarz over $\vvec$ costs
+at most $O(HW)$ in the products of the weight-vector norms, since
+each vertex occurs $O(H)$ times. This gives
+$O_\delta(H^{-1/16+\delta}W)$, summable even after the factor
+in \eqref{tiny}.
+
+\paragraph{Maximal estimate.}
+For any collection of disjoint subfamilies $J$ the sum of
+$\E|\sum_J(\tl F_\q-u_\q)|^2$ is now
+$O_\eps(W^{1+\eps})$ for every $\eps>0$. In fact restoration of deleted terms is
+permitted in upper bounds for joint means. The extra cost of
+centring about the original means is bounded by twice $W$ times
+the total expected loss.
+
+End a block whenever the sum of the $w_\q$ first reaches one and
+keep the final remainder. There are $O(W)$ blocks of mass at most
+two. After padding by empty blocks to a power of two, every prefix
+of complete blocks is a union of at most one interval per level
+of the dyadic partition. By Cauchy--Schwarz across levels, the
+expected square of the maximum at block endpoints costs an extra
+$O(k^2)$ in the last bounds. Inside a block positivity increases
+the maximum error by at most two. Chebyshev and Borel--Cantelli,
+with a smaller initial $\eps$, give the
+assertion. The probability of any deletion affecting the counts
+is summable by integrality. Countably many choices of exponents
+suffice.
+\end{proof}
+
+For Theorem~\ref{shapes} apply Proposition~\ref{array} with
+$w_\q=u_\q$ to the longest prefix with $U_N\le W$. Terms of
+zero volume vanish almost surely. Use the smallest dyadic $W\ge U_N$.
+
+\section{Counting denominators}
+
+There is an exact formula for the centring. Let $G$ run over the
+cyclic gaps between consecutive admissible residues modulo $g=g(\q)$,
+with multiplicity. A row falls in a gap of length $G$ with probability
+$G/g$. Given that gap, its normalized nearest distance is uniform
+on $[0,\kappa_\q G]$. Consequently
+\[
+ \pi_\q=\sum_{G_1,\ldots,G_m}
+      \frac{\prod_i G_i}{g^m}
+      I_m\!\left(\frac{\lambda_\q}{\kappa_\q^m\prod_i G_i}\right).
+\]
+For example, with all primes sieved, $q=3^l$, $l\ge1$, $m=2$ and
+$\lambda=1$, the gaps alternate between one and two. Then
+$w=1$ while $\pi=5/9+(1+\log(16/9))/4<1$.
+
+We now compare the one-vector probability with the reference
+weight. Suppress $\q$, set $Y_i=2\kappa_\q d_{\q i}$ and
+$\lambda=\lambda_\q$. Since $\Prob(Y_i\le x)\le\min(1,x)$,
+independence and coordinatewise comparison give $\pi\le I_m(\lambda)$,
+with equality without restrictions. Write
+\[
+           B_j(\lambda)=\{z\in[0,1]^j:\prod_i z_i\le\lambda\}.
+\]
+Inside $B_m(\lambda)$ we can bound the number of tuples in excess
+of one by a sum of $m$ counts. In the $i$-th count use the measure
+$D_{\q,2}$ in row $i$ and $N_\q$ in every other row, each with its
+own shift. Indeed each tuple other than the nearest in every
+coordinate has a coordinate that can be replaced by a closer
+numerator. Pair it with that numerator while keeping the others
+unchanged. The larger distance in this pair recovers the original
+tuple, almost surely. By Lemma~\ref{single}, for $0<\lambda<1$
+the mean of each correction is bounded by
+\begin{equation}\label{duplicate}
+  \int_{B_m(\lambda)} z_i\,dz
+  \le \lambda I_{m-1}(1)+
+     \int_\lambda^1 z I_{m-1}(\lambda/z)\,dz
+  \ll_m \lambda(1+\log(1/\lambda))^{m-2}.
+\end{equation}
+Thus $\pi=w(1+O_m((1+\log(1/\lambda))^{-1}))$ for small $\lambda$.
+Monotonicity in $\lambda$ gives $\pi\gg_m w$ for all $\lambda$.
+This proves the comparisons and the convergent case of
+Theorem~\ref{main}.
+
+\subsection{Vectors of moderate or large weight}
+
+The following elementary consequence of Lemma~\ref{multiple} will
+be used at dyadic $W=2^k$. For any fixed $C$, take at most $Wk^C$
+vectors. At each vector form a statistic given by a linear
+combination of products of $D_{\q,r}(x)$ over distinct rows, with
+$r,x$ bounded independently of $k$ and total absolute coefficient
+sum at most $k^{C'}$ for a fixed $C'$. Allow a constant term.
+Then almost surely the maximum absolute centred prefix sum is
+$o(W)$.
+
+Indeed each product has bounded second moment by Lemma~\ref{single}
+and independence of the rows. The covariance of two products
+is $O(H^{-9/10})$ on proportional pairs by expanding the difference
+of two products of bounded means and joint means. On nonproportional
+pairs it vanishes. There are $O(W k^C W^{2/5})$ pairs with
+$H\le W^{1/5}$, including the diagonal. The remaining pairs cost
+$O(W^2 k^{2C} W^{-9/50})$ before multiplying by $k^{2C'}$.
+The sum of absolute covariances is therefore $O(W^{19/10})$
+for large $W$. Apply the dyadic maximal argument of
+Proposition~\ref{array}, now with singleton blocks.
+
+\begin{lemma}\label{moderate}
+On any ordered family with $\sum w_\q\le W$ and
+$\lambda_\q\ge k^{-C}$, the maximum absolute centred prefix sum of
+the indicators of $E_\q$ is $o(W)$ almost surely.
+\end{lemma}
+
+\begin{proof}
+There are at most $Wk^C$ vectors. Fix $0<\lambda_0<1/2$.
+For $\lambda_\q<\lambda_0$ use the count on $B_m(\lambda_\q)$
+as an upper bound for a hit with all $Y_i\le1$. For a lower bound
+subtract the $m$ pair corrections above. A hit with some $Y_i>1$
+requires, on the subset of $j$ remaining coordinates with
+$Y_i\le1$, a hit in $B_j(\lambda_\q)$, where $1\le j<m$.
+Add all these counts to the upper bound. The total expected width
+of this bracket is
+\[
+             O_m\left(\frac{W}{1+\log(1/\lambda_0)}\right)
+\]
+by \eqref{duplicate} and the formulas for $I_j$.
+
+Each bracket sum can be centred with error $o(W)$ almost surely.
+To see this, sandwich each decreasing set by unions of grid
+boxes of mesh at most $k^{-C-4}$, using $\lceil k^{C+4}\rceil$
+divisions per side. The two volumes differ by at most $2j$ times
+the mesh, by translating one step in every coordinate and bounding
+the boundary strips. This controls the mean difference for the
+pair corrections as well by Lemma~\ref{single}. Grid boxes are
+alternating sums of anchored rectangles, and the total coefficient
+cost per vector is polynomial in $k$. Apply the preceding maximal
+bound to both grid approximants. This justifies centring the
+brackets, including when a correction is subtracted.
+
+Now suppose $\lambda_\q\ge\lambda_0$. Here there are
+$O_{\lambda_0,m}(W)$ vectors. We show that the hit indicator can
+be bracketed to arbitrary fixed mean accuracy by statistics of
+the same kind, with uniformly bounded coefficients, arguments and
+orders for that accuracy. First restrict to $[0,B]^m$ for large
+fixed $B$. In each row
+\[
+     \Prob(Y_i>B)=\Prob(N_\q(B)=0)\le1/B
+\]
+since $\Var(N_\q(B))\le B$ by Lemma~\ref{single}. For an upper
+bound add the sum of these outside indicators. On $[0,B]^m$ use
+a fixed fine grid as before. The joint nearest-distance law is
+dominated by volume on every Borel set, since a nearest tuple
+is among those counted. Thus the mean grid error is uniformly small.
+
+It remains to approximate a fixed finite collection of indicators
+of the form $\ind_{\{Y_i\le x\}}$. The alternating binomial sums
+through an odd and the next even order give upper and lower bounds,
+with gap $D_{\q,2l}(x)$ if the even order is $2l$.
+Choose $l$ large enough that $B^{2l}/(2l)!$ is sufficiently small.
+Lemma~\ref{single} makes the expected gap uniformly small for
+$\kappa_\q$ sufficiently close to zero. For the other vectors the
+number of candidates is uniformly bounded, so the exact finite
+sum suffices. For products of indicators in distinct rows, take the
+product of the nonnegative upper bounds. For a lower bound subtract
+the sum of one gap times all other upper bounds. Independence gives
+arbitrarily small expected width. Signs from grid expansions and
+complements are handled by reversing the two bounds as necessary.
+This proves the bracket assertion and hence the centred estimate
+on this second family by taking a sequence of accuracies tending
+to zero. Finally let $\lambda_0$ decrease to zero through a countable
+sequence in the first estimate.
+\end{proof}
+
+\subsection{Short windows and the upper tail}
+
+\begin{proof}[Proof of Theorem~\ref{main} in the divergent case]
+Take for each $W=2^k$ the longest prefix with $M_N\le W$.
+All the estimates below are uniform over its subprefixes.
+Choose $0<\alpha<1/m$ and $C>4/\alpha$. Lemma~\ref{moderate}
+handles $\lambda_\q\ge k^{-C}$. Ignore zero weights. For
+$0<\lambda=\lambda_\q<k^{-C}$ first count all tuples in
+\[
+            B_m(\lambda)\cap [0,\lambda^\alpha]^m .
+\]
+This volume is $\lambda^{m\alpha} I_m(\lambda^{1-m\alpha})$,
+whose ratio to $w_\q$ tends uniformly to $(1-m\alpha)^{m-1}$.
+The error on centring these counts is $o(W)$ almost surely by
+Proposition~\ref{array}, since $w_\q\ge\lambda$. On this smaller
+cube the expected correction for duplicates is at most
+$m\lambda^\alpha w_\q$ by the same argument as \eqref{duplicate}.
+The total is $O(W k^{-4})$, so the correction is $o(W)$
+almost surely by Markov and Borel--Cantelli. Thus
+\[
+    S_N\ge P_N-(1-(1-m\alpha)^{m-1}+o(1))W
+\]
+on the chosen prefixes. Take the smallest dyadic $W\ge M_N$,
+use $P_N\gg M_N$ and let $\alpha\downarrow0$ countably.
+We obtain $\liminf S_N/P_N\ge1$ almost surely. The negative
+part of $S_N/P_N-1$ now tends to zero in mean by dominated
+convergence. The positive part has the same expectation, proving
+$L^1$ convergence and hence equality for the lower limit.
+
+For the upper bound, as in Lemma~\ref{moderate}, count tuples
+in $B_j(\lambda)$ on every nonempty subset of $j$ rows.
+The combined expectation at a vector with $\lambda<k^{-C}$ is
+$w_\q+O_m(\lambda(1+\log(1/\lambda))^{m-2})$, which equals
+$(1+o(1))\pi_\q$ uniformly. For $L=L_\q\le k^2$
+Proposition~\ref{array} applies in every dimension $j$.
+For $L>k^2$ keep the part with at least two coordinates
+at most $\exp(-\sqrt L)$. It is a union of finitely many
+decreasing sets, one for each pair. The sets and every nonempty
+intersection meet the width condition in Proposition~\ref{array}
+there. By inclusion--exclusion their union also has
+centred prefix error $o(W)$.
+
+In the omitted part all but possibly one coordinate exceed the
+cutoff. Integrating first in the exceptional coordinate gives a
+volume at most
+\[
+           j\lambda\left(\int_{\exp(-\sqrt L)}^1
+                            \frac{dz}{z}\right)^{j-1}
+         = j\lambda L^{(j-1)/2}
+         \ll_m w_\q L^{-(m-1)/2}.
+\]
+The bound includes $j=1$. The sum of omitted expectations is
+$O_m(W k^{-(m-1)})$. For $m\ge3$ Markov and
+Borel--Cantelli give $o(W)$ almost surely. Nonnegativity bounds
+all prefixes by the omitted count for the entire family.
+The same dyadic choice of $W$ proves the upper bound.
+\end{proof}
+
+\begin{corollary}\label{two}
+In the two-form case suppose $M_N\to\infty$ and put
+$t=\log(2+M_N)$, $L=1+\log(1/w_{\q_N})$ for each positive weight.
+For some $\delta>0$ assume every sufficiently late such weight satisfies
+\[
+ L\le \frac{t^2\log t}{(\log\log t)^{1+\delta}}
+ \quad\text{or}\quad
+ L\ge t^2\log t\,(\log\log t)^{3+\delta}.
+\]
+Then $S_N/P_N\to1$ almost surely.
+\end{corollary}
+\begin{proof}
+At scale $W$ the initial part with $M_N\le W^{1/2}$ contributes
+$o(W)$ almost surely by its expectation and Markov's inequality.
+In the rest $t\asymp k$. For large $z$ put
+$J(z)=\sqrt{z\log\log z/\log z}$, extending it by a positive constant
+below a fixed threshold. Lemma~\ref{gcd} bounds the log norm on
+at most $e^z$ vertices by $O(J(z))$. We use the following two
+variations of Proposition~\ref{array}.
+
+In the first category it suffices to have $L_\q\le A_k$ with
+$k^2\le A_k\le k^3$ and $J(A_k)=o(k)$. Indeed the entire family
+has at most $W e^{A_k}$ vertices. The same norm estimate, now
+$W^{o(1)}$, works on every height and in the single-ray sum.
+This deals with the first alternative by taking
+$A_k=C k^2\log k/(\log\log k)^{1+\delta}$ for a sufficiently large
+fixed $C$.
+
+In the narrow groups we can use $\eta_\q=\exp(-D J(L_\q))$
+with a sufficiently large fixed $D$. To verify this, observe that
+$J(C'z)\ll_{C'} J(z)$ and $J$ is increasing for large arguments.
+For pairs outside the small-pair estimate one endpoint satisfies
+$J(L_\q)\le 40\log(2H)/D$, up to a bounded initial range.
+The logarithm of the number of vertices involved at height $H$
+is at most $k+2\log(2H)+O(1)$ plus the largest such endpoint
+value of $L_\q$. Thus the log norm is
+$O(J(k)+J(\log(2H))+1+\log(2H)/D)$
+with absolute implied constant. This gives
+$O_\eps(W^\eps H^{1/4})$ for the norm, enough for the terms with
+two or more rays. In the single-ray sum the cost besides $W$ is
+$\exp(O(J(k)+J(T))-D J(T)/2)$, summable over dyadic $T$ at cost
+$W^{o(1)}$ for large $D$. The small-pair argument only uses
+$\eta_\q,\eta_\s\le H^{-40}$.
+
+For the second alternative use the new cutoff in the upper-bound
+proof. The omitted fraction is
+\[
+ O\left(\frac{J(L)}{L}\right)
+   \ll \frac{1}{k\log k\,(\log\log k)^{1+\delta/2}},
+\]
+which is summable. This proves the corollary.
+\end{proof}
+
+\section{Decreasing volumes in the natural order}
+
+For one variable there is another way to control the long parts of
+the targets. We give it because it covers the two-form case without
+a restriction on the rate of decay. In this section coordinates are
+normalized by $2$ alone, independently of the prime conditions.
+
+\begin{theorem}\label{monotone}
+Let $q=1,2,\ldots$ and use $j\ge1$ rows. For each $q$ take an
+arbitrary decreasing $A_q\subseteq[0,1]^j$ of volume $u_q$.
+Assume $u_q$ is nonincreasing and $U_Q=\sum_{q\le Q}u_q\to\infty$.
+In each row at $q$ forbid one residue class modulo each prime in
+any chosen subset of the prime divisors of $q$. Write $\rho_{qi}$
+for the resulting admissible fraction and let $G_q$ count admissible
+tuples with $(2|q X_i-p_i-\theta_{qi}|)_i\in A_q$. Almost surely
+\[
+  \sum_{q\le Q}G_q
+    =\sum_{q\le Q}u_q\prod_{i=1}^j\rho_{qi}
+       + O_\eps\left(\sqrt{U_Q}\log^{\gamma+\eps}(2+U_Q)\right),
+ \quad \gamma=3 .
+\]
+Without restrictions one may use $\gamma=2$.
+\end{theorem}
+
+\begin{proof}
+We detail how the one-dimensional deletion of \cite{K} adapts
+to sets with no width control. By translating the shifts using
+the Chinese remainder theorem take the forbidden classes to be zero.
+At $W=2^k$ use the longest prefix with $U_Q\le W$. Put $f(q)=u_q$
+on this prefix and zero afterwards. Ignore primes above $Y=W^3$.
+The total expected change is at most
+\[
+ j\sum_{\ell>Y}\ell^{-1}\sum_{a\ge1}f(a\ell)\ll_j W^{-2}
+\]
+by monotonicity. Use the resulting means until the final centring.
+
+For $q=bv>s=av$ in lowest ratio, $B\le b<2B$ dyadic, put
+$u=\min(B,v)$ and
+$\Delta(a)=2^{\#\{\ell\le Y:\ell\mid a\}}$. With no restrictions
+set $\Delta=1$. The physical-coordinate version of \eqref{exact}
+has the product of admissible fractions multiplying the area term
+and ray coefficient $\Delta(a)\Delta(b)$ by \cite[Lemma~4]{K}.
+Consequently the covariance is bounded above by
+\[
+          O_j\left(f(bv)\sum_{r=1}^j
+          \Delta(a)^r\Delta(b)^r/b^r\right).
+\]
+Here we used \eqref{rays} with widths at most one. The terms with
+$r\ge2$ sum over all pairs to $O_j(W)$, since $\sum_v f(bv)\le W/b$
+and $\Delta(b)^r\ll_{j,\delta} b^\delta$. It suffices to treat the
+single ray. Without imposing
+any prime conditions the joint mean itself is at most
+$C_j(f(bv)f(av)+f(bv)/b)$. Put $Z=\log(2Y)$, or $Z=1$
+without restrictions. Expansion over squarefree divisors gives
+$\sum_{a\le t}\Delta(a)\ll t Z$ by Mertens' estimate.
+
+Take $T=W^{C_j'}$ for a sufficiently large fixed $C_j'$.
+For $v\le T$ sum the covariance estimate first over $a$, then
+over $b$ by partial summation using monotonicity. The result is
+$O_j(Z^2\sum_{v\le T}W/v)$. For $B\le T$ sum first over $a$
+then over $v$ using $\sum_v f(bv)\le W/b$. This too costs
+$O_j(W Z^2\log W)$.
+
+For $u>T$ we have, for any nonnegative $g$,
+\begin{equation}\label{sumg}
+ \sum_{B,v:\ u>T} B f(Bv)g(u)
+ \ll W\left(\sum_{v>T}g(v)/v+
+              \sum_{B>T,\ B\ {\rm dyadic}}g(B)\right).
+\end{equation}
+This follows by splitting according to the minimum and using
+$\sum_{B\ {\rm dyadic}} B f(Bv)\ll W/v$.
+Over all pairs with $v>T$, the product terms $f(bv)f(av)$ cost
+$O(\sum_{v>T}W^2/v^2)$. When $a<B/\log^2 u$ the unrestricted
+joint bound therefore suffices by \eqref{sumg} with
+$g(u)=(\log u)^{-2}$.
+
+For the other pairs form one graph per coordinate at each $B,v$.
+Join $b$ to $a$ if an integer $z$ satisfies
+\[
+  |z-(b\theta_{av,i}-a\theta_{bv,i})|\le u^{-c},
+  \qquad c=1/(10j).
+\]
+The labels are $a^{-1}z\bmod b$ and $-b^{-1}z\bmod a$.
+Use
+\[
+        U=W^3(\log u)^{40},\quad R=U^4,\quad L=u^{c/2}.
+\]
+Thus $R^2\le L\le B^{1/20}$ for large $C_j'$ and large $W$.
+Delete from each count all tuples using a label occurring at least
+$U$ times at that vertex in any of the graphs. A row deletion costs
+at most $2B f(bv)/(bU)$ per coordinate, and a column deletion
+at most $2B f(av)/(aU)$, by the mass of one class. The total row
+cost is $O_j(W^{-2})$ by \eqref{sumg}. For the columns with $u=B$
+sum in $v$ and then in $a\ge B/\log^2 B$, obtaining
+$O_j(W^{-2}(\log B)^{-38})$ per dyadic $B$. For $u=v$ sum in
+$a/2<B\le a\log^2 v$ first, using $\sum B/a\ll\log^2 v$ in this
+range. Then sum $f(av)$ in $a$, and $(\log v)^{-38}/v$ in $v$.
+This proves the same total cost.
+
+If an edge survives in any coordinate graph, use the unrestricted
+joint bound. By \cite[Lemma~6]{K} the number of such edges at $B,v$
+is at most
+\[
+ C_j B^2\left(U^{-1/4}+(\log R/\log L)^2\right).
+\]
+The hypotheses of that graph lemma are the two labels above,
+coprimality of $a,b$, displacement error at most $L^{-2}$,
+the displayed size restrictions and label multiplicity at most $U$.
+The nonproduct cost is $O_j(W\log W)$ by \eqref{sumg} with
+$g(u)=(\log W+\log\log u)^2/(\log u)^2$.
+
+For a pair surviving in no graph, consider the two scalar counts
+after deletion in a particular coordinate. On an anchored rectangle
+of sides $x,y$ their joint mean is zero if
+$(a x+b y)/2\le u^{-c}$. Indeed any contributing displacement
+would be the unique labelled integer, and both numerator classes
+would still be present. Otherwise the unrestricted bound
+$xy+\min(x/b,y/a)$ is $O(u^c xy)$ since $\max(ax,by)>u^{-c}$.
+All deletions are coordinatewise. We can therefore tensorize this
+comparison, obtaining $O_j(u^{cj} f(bv)f(av))$ for the trimmed pair.
+The sum costs $O_j(W^2\sum_{v>T} v^{cj-2})$.
+
+The diagonal costs $O(W)$ since the counts are indicators almost
+surely. As in Proposition~\ref{array}, disjoint subfamilies have
+summed centred second moments $O_j(W Z^2\log W)$ after deletion.
+The changes in means cost $O_j(W^{-1})$ in this estimate and
+the probability of any changed count is summable. The dyadic
+maximal estimate costs $O(k^2)$ more. Chebyshev at
+$\sqrt W Z k^{2+\eps}$ and Borel--Cantelli finish the proof.
+\end{proof}
+
+\begin{corollary}
+For $n=1$, positive denominators in their natural order and
+nonincreasing $\psi(q)$, the almost sure asymptotic in
+Theorem~\ref{main} holds also for $m=2$.
+\end{corollary}
+
+\begin{proof}
+If $\psi$ tends to a positive limit then
+$w_q\gg_\psi(\log(2q))^{-m}$ by Mertens' estimate, and
+Corollary~\ref{two} applies. Otherwise ignore a finite prefix
+and put $u_q=I_m(2^m\psi(q))$ with $2^m\psi(q)<1$.
+Within physical distances $1/2$ use Theorem~\ref{monotone}
+on $B_m(2^m\psi(q))$. Its expectation sum
+$\sum_{q\le Q}\kappa_q^m u_q$ is comparable to $\sum u_q$.
+Indeed $\sum(1-\kappa_q)u_q\le\sum u_q\sum_{\ell}\ell^{-2}$
+by monotonicity and the union bound, so Jensen's inequality gives
+the claim. In this calculation one can keep the initial values
+of $u_q$ capped at one.
+
+A hit outside this physical cube gives an unrestricted hit in
+$B_j(2^m\psi(q))$ on a nonempty proper subset of rows, by dropping
+the coordinates exceeding $1/2$ and taking unrestricted distances
+on the others. Each such family has total expectation
+$o(\sum u_q)$, by the lower log power. Its count is negligible
+almost surely by Theorem~\ref{monotone} or the first Borel--Cantelli
+lemma. Since $w_q\le u_q$, the divergent case ensures $\sum u_q$
+diverges. This proves the assertion.
+\end{proof}
+
+\paragraph{AI assistance.}
+OpenAI models assisted with the arguments, literature search,
+computational checks and preparation of the manuscript.
+
+\paragraph{Supplement.}
+The \href{https://github.com/Kohze/multiplicative-moving-targets/releases/tag/v1.0.0}
+{versioned archive} contains the source and exact finite checks of
+the counting and comparison arguments.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{BHV} V. Beresnevich, A. Haynes and S. Velani.
+\emph{Multiplicative zero-one laws and metric number theory}.
+Acta Arith. 160 (2013), 101--114.
+\bibitem{BS} A. Bondarenko and K. Seip.
+\emph{GCD sums and complete sets of square-free numbers}.
+\href{https://arxiv.org/abs/1402.0249}{arXiv:1402.0249} (2014).
+\bibitem{CTcount} S. Chow and N. Technau.
+\emph{Counting multiplicative approximations}.
+\href{https://arxiv.org/abs/2203.10380}{arXiv:2203.10380} (2022).
+\bibitem{CT} S. Chow and N. Technau.
+\emph{Littlewood and Duffin--Schaeffer-type problems in Diophantine approximation}.
+\href{https://arxiv.org/abs/2010.09069}{arXiv:2010.09069} (2020).
+\bibitem{FH} L. Frühwirth and M. Hauke.
+\emph{The Duffin--Schaeffer conjecture for multiplicative Diophantine
+approximation}. Section numbers follow
+\href{https://arxiv.org/abs/2403.11257v1}{arXiv:2403.11257v1} (2024).
+\bibitem{G} P. Gallagher. \emph{Metric simultaneous Diophantine
+approximation}. J. London Math. Soc. 37 (1962), 387--390.
+\bibitem{GK} A. Granville and P. Kurlberg.
+\emph{Poisson statistics via the Chinese remainder theorem}.
+\href{https://arxiv.org/abs/math/0412135}{arXiv:math/0412135} (2004).
+\bibitem{K} R. Gounder and S. Schmidt.
+\emph{Khintchine's theorem with a moving target and a quantitative
+law for reduced numerators}.
+\href{https://github.com/Kohze/khintchine-moving-target/releases/tag/v1.0.0}{Preprint, v1.0.0} (2026).
+\bibitem{GS} R. Gounder and S. Schmidt.
+\emph{The moving-target Duffin--Schaeffer theorem in dimension two
+and quantitative approximation by systems of forms}.
+\href{https://github.com/Kohze/moving-target-duffin-schaeffer/releases/tag/v1.0.0}{Preprint, v1.0.0} (2026).
+\bibitem{HTR} M. Hauke--Treuer and F. A. Ramírez.
+\emph{On metric multiplicative Diophantine approximation}.
+\href{https://arxiv.org/abs/2611.24582}{arXiv:2611.24582} (2026).
+\bibitem{WY} Y. Wang and K. R. Yu.
+\emph{A note on some metrical theorems in Diophantine approximation}.
+Chinese Ann. Math. 2 (1981), 1--12.
+\end{thebibliography}
+\end{document}

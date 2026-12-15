@@ -1,0 +1,2 @@
+Mixed factorial moments compared exactly 1863
+Two-row staircase comparisons 19600
