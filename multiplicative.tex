@@ -48,15 +48,16 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
 {\small\textsuperscript{2}Cornell University}\\[3pt]
 {\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{15 December 2026\vspace{-7pt}}
+\date{15 December 2026 \quad{\small Revised 1 January 2027}\vspace{-7pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
 \bfseries\boldmath
-We prove a multiplicative form of Gallagher's theorem in which the
-centres can move arbitrarily and the error function need not be
-monotone. The result holds for systems of forms, with unrestricted
-numerators or with a coprimality condition in every coordinate.
+Tan and Zhou established the fixed-shift law for unrestricted
+numerators and a partial result for coprime numerators. We treat
+arbitrary moving centres and error functions for systems of forms,
+with unrestricted or individually coprime numerators. In the coprime
+case we remove the support conditions on the divergence result.
 For three or more forms the number of successful coefficient vectors
 is almost surely asymptotic to its expectation. For two forms we
 obtain convergence in mean and identify the almost sure lower limit.
@@ -148,9 +149,25 @@ to
  \psi(q)(\varphi(q)/q)^m
  \left(1+\log\frac{q}{\varphi(q)\psi(q)}\right)^{m-1}.
 \]
-Theorem~\ref{main} answers the full-measure questions for both
-types of numerator, including variable shifts. For counting we
-distinguish denominators from individual solutions. The set of
+For $n=1$, positive denominators and a fixed shift, priority for the
+unrestricted zero--one law belongs to Tan and Zhou
+\cite[Theorem~1.1]{TZ}, whose first version was submitted on
+13 December 2026. For individually coprime numerators they proved
+convergence and proved divergence when the divergent sum can be
+restricted to a set on which $\varphi(q)/q$ is bounded below by a
+positive constant or which satisfies their pairwise gcd bound
+\cite[Theorem~1.3]{TZ}. Taking $\PP$ to be all primes in
+Theorem~\ref{main} gives divergence without either condition.
+The targets may vary arbitrarily, also for $m=2$.
+
+Our first version appeared on 15 December 2026. Chen
+\cite[Theorem~1.1]{Chen} subsequently gave the coprime criterion
+for fixed shifts in all dimensions $m\ge2$ and for bounded moving
+shifts when $m\ge3$. The series agree for convergence purposes:
+for $u=q/(\varphi(q)\psi(q))$ the factors $1+\log u$ and
+$\max(1,\log u)$ are comparable in the range above.
+
+For counting we distinguish denominators from individual solutions. The set of
 integer tuples satisfying a bare product bound need not lie in
 a bounded box. The classical counting results of Wang and Yu
 \cite{WY} and the inhomogeneous and fibred work of Chow and Technau
@@ -1169,7 +1186,7 @@ OpenAI models assisted with the arguments, literature search,
 computational checks and preparation of the manuscript.
 
 \paragraph{Supplement.}
-The \href{https://github.com/Kohze/multiplicative-moving-targets/releases/tag/v1.0.0}
+The \href{https://github.com/Kohze/multiplicative-moving-targets/releases/tag/v1.0.1}
 {versioned archive} contains the source and exact finite checks of
 the counting and comparison arguments.
 
@@ -1181,6 +1198,10 @@ Acta Arith. 160 (2013), 101--114.
 \bibitem{BS} A. Bondarenko and K. Seip.
 \emph{GCD sums and complete sets of square-free numbers}.
 \href{https://arxiv.org/abs/1402.0249}{arXiv:1402.0249} (2014).
+\bibitem{Chen} J. Chen.
+\emph{Inhomogeneous multiplicative approximation with individually
+coprime numerators}.
+\href{https://doi.org/10.5281/zenodo.25705490}{Zenodo, 28 December 2026}.
 \bibitem{CTcount} S. Chow and N. Technau.
 \emph{Counting multiplicative approximations}.
 \href{https://arxiv.org/abs/2203.10380}{arXiv:2203.10380} (2022).
@@ -1207,6 +1228,11 @@ and quantitative approximation by systems of forms}.
 \bibitem{HTR} M. Hauke--Treuer and F. A. Ramírez.
 \emph{On metric multiplicative Diophantine approximation}.
 \href{https://arxiv.org/abs/2611.24582}{arXiv:2611.24582} (2026).
+\bibitem{TZ} B. Tan and Q.-L. Zhou.
+\emph{Metric theory of inhomogeneous multiplicative Diophantine
+approximation}.
+\href{https://arxiv.org/abs/2612.20871v1}{arXiv:2612.20871v1}
+(13 December 2026).
 \bibitem{WY} Y. Wang and K. R. Yu.
 \emph{A note on some metrical theorems in Diophantine approximation}.
 Chinese Ann. Math. 2 (1981), 1--12.
